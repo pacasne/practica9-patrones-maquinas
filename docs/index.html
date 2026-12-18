@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica 9 · Patrones de repetición y Máquinas de cambio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36">
+            <circle cx="12" cy="14" r="7" fill="#dc2626" stroke="#111827" stroke-width="2.5"/>
+            <rect x="21" y="7" width="12" height="12" fill="#facc15" stroke="#111827" stroke-width="1.2"/>
+            <polygon points="20,23 30,36 10,36" fill="#2563eb" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Práctica 9 · Didáctica de las Matemáticas (Ed. Infantil)</h1>
+          <p class="subtitle">Patrones de repetición y máquinas de cambio</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Módulos de la práctica">
+        <button class="nav-tab active" data-module="patterns" role="tab" aria-selected="true">
+          1. Taller de patrones <span class="tab-tag">Act. 9.2–9.3</span>
+        </button>
+        <button class="nav-tab" data-module="boards" role="tab" aria-selected="false">
+          2. Máquinas de cambio <span class="tab-tag">Act. 9.5</span>
+        </button>
+        <button class="nav-tab" data-module="lab" role="tab" aria-selected="false">
+          3. Laboratorio <span class="tab-tag">Act. 9.6 y libre</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- MÓDULO 1: TALLER DE PATRONES (ACT. 9.2 Y 9.3) -->
+    <section id="module-patterns" class="module-panel active" role="tabpanel">
+      <div class="module-toolbar card">
+        <div class="toolbar-left wrap">
+          <label for="pattern-task-type" class="field-label">Tipo de tarea:</label>
+          <select id="pattern-task-type" class="select-input">
+            <option value="continuar">Continuar (siguiente elemento)</option>
+            <option value="insertar">Insertar (hueco interior)</option>
+            <option value="extender">Extender (varios ítems al final)</option>
+            <option value="reproducir">Reproducir (colección paralela)</option>
+          </select>
+
+          <label class="checkbox-pill">
+            <input type="checkbox" id="pattern-toggle-ref">
+            <span>Mostrar conjunto de referencia</span>
+          </label>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-pattern-clear" class="btn btn-ghost" type="button">Limpiar serie</button>
+          <button id="btn-pattern-analyze" class="btn btn-primary" type="button">Comprobar / Analizar patrón</button>
+          <button id="btn-pattern-png" class="btn btn-accent" type="button">Descargar imagen (PNG)</button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <aside class="palette-sidebar card" id="patterns-palette-container"></aside>
+        <div class="canvas-area card" id="patterns-canvas-area"></div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2: MÁQUINAS DE CAMBIO (ACT. 9.5) -->
+    <section id="module-boards" class="module-panel" role="tabpanel">
+      <div class="module-toolbar card">
+        <div class="toolbar-left">
+          <label for="board-select" class="field-label">Tablero de trabajo:</label>
+          <select id="board-select" class="select-input"></select>
+          <span id="board-type-badge" class="badge"></span>
+        </div>
+        <div class="toolbar-actions">
+          <button id="btn-board-clear" class="btn btn-ghost" type="button">Vaciar tablero</button>
+          <button id="btn-board-check" class="btn btn-primary" type="button">Comprobar</button>
+          <button id="btn-board-png" class="btn btn-accent" type="button">Descargar imagen (PNG)</button>
+        </div>
+      </div>
+
+      <div id="board-status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+      <div class="workspace-grid">
+        <aside class="palette-sidebar card" id="boards-palette-container"></aside>
+        <div class="canvas-area card">
+          <div class="canvas-header">
+            <div>
+              <h2 id="board-title"></h2>
+            </div>
+            <div id="board-extra-controls" class="extra-controls"></div>
+          </div>
+          <div id="board-svg-wrap" class="svg-wrap"></div>
+          <p class="interaction-hint">
+            Consejo: haz clic en un bloque de la paleta (o arrástralo) y haz clic en una casilla del tablero para colocarlo. Haz clic derecho o pulsa «×» sobre una casilla para vaciarla.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: LABORATORIO DE MÁQUINAS (ACT. 9.6 Y MODO LIBRE) -->
+    <section id="module-lab" class="module-panel" role="tabpanel">
+      <div class="module-toolbar card">
+        <div class="toolbar-left">
+          <div class="subtab-group" role="tablist">
+            <button class="subtab active" data-lab-tab="act96" type="button">Explorar Act. 9.6 (Tareas inversas)</button>
+            <button class="subtab" data-lab-tab="free" type="button">Máquina libre (1–3 máquinas)</button>
+          </div>
+        </div>
+        <div class="toolbar-actions" id="lab-toolbar-actions"></div>
+      </div>
+
+      <div id="lab-content"></div>
+    </section>
+  </main>
+
+  <script src="js/dienes.js"></script>
+  <script src="js/boards-data.js"></script>
+  <script src="js/export-png.js"></script>
+  <script src="js/boards-view.js"></script>
+  <script src="js/patterns-view.js"></script>
+  <script src="js/lab-view.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
